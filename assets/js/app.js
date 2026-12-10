@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    const APP_VERSION = '2.0.2';
+    const APP_VERSION = '2.0.3';
     const HISTORY_KEY = 'cnpj-historico';
     const HISTORY_MAX = 12;
     const TIMEOUT_MS = 15000;
@@ -546,10 +546,10 @@
                 ${!r.opcao && !r.exclusao ? '<p class="muted">Sem datas registradas.</p>' : ''}
             </div>`;
 
-        const link = (url, ic, title, sub) => `<a class="link-card" href="${url}" target="_blank" rel="noopener">
+        const link = (url, ic, title, sub) => `<a class="link-card" href="${url}" target="_blank" rel="noopener" data-prefill="${esc(d.cnpj)}">
             <span class="ic-box">${icon(ic)}</span><span class="lc-text"><b>${title}</b><small>${sub}</small></span><span class="ext">${icon('arrow-up-right-from-square')}</span></a>`;
         const links = [
-            link(LINKS.comprovante, 'id-card', 'Comprovante de CNPJ', 'Cartão CNPJ oficial (Receita)'),
+            link(`${LINKS.comprovante}?cnpj=${encodeURIComponent(d.cnpj)}`, 'id-card', 'Comprovante de CNPJ', 'Cartão CNPJ oficial (Receita)'),
             link(LINKS.simples, 'scale-balanced', 'Consulta Optantes', 'Simples Nacional e Simei'),
             SINTEGRA[end.uf] && link(SINTEGRA[end.uf], 'landmark', `Inscrição estadual (${esc(end.uf)})`, 'Sintegra / Sefaz'),
             link(LINKS.cnd, 'file-shield', 'Certidão federal', 'Receita Federal e PGFN'),
@@ -612,6 +612,7 @@
 
             <section class="card links-card">
                 <h3 class="card-title">${icon('arrow-up-right-from-square')} Consultas e certidões oficiais</h3>
+                <p class="prefill-hint">${icon('copy')} Ao abrir um destes sites, o CNPJ <b class="mono">${esc(d.cnpj)}</b> já vai copiado: clique no campo, cole com <kbd>Ctrl</kbd>+<kbd>V</kbd>, resolva o captcha e consulte.</p>
                 <div class="links">${links}</div>
             </section>
 
@@ -863,6 +864,14 @@
         $('clearHistory').addEventListener('click', () => { History.clear(); toast('Histórico apagado'); });
 
         $('result').addEventListener('click', (e) => {
+            // Links oficiais: copia o CNPJ (só números/letras) para colar no formulário do site
+            const pre = e.target.closest('[data-prefill]');
+            if (pre) {
+                const value = pre.dataset.prefill;
+                const done = () => toast(`CNPJ ${value} copiado. No site, cole com Ctrl+V`);
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done, () => {});
+                return; // o link abre normalmente em nova aba
+            }
             const cp = e.target.closest('[data-copy]');
             if (cp) {
                 copyText(cp.dataset.copy, `${cp.dataset.label} copiado`).then(ok => {

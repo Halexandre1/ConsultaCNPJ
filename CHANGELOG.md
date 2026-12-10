@@ -1,5 +1,8 @@
 # Novidades
 
+## 2.0.3 · 2026-12-09
+- Links oficiais: ao clicar, o CNPJ já vai copiado para colar no formulário do site (Ctrl+V). No comprovante da Receita o CNPJ também segue no endereço.
+
 ## 2.0.2 · 2026-12-09
 - Barra fixa no topo com o nome, o CNPJ e a situação da empresa consultada (aparece ao rolar), com botões "Copiar CNPJ" e "Nova consulta".
 - Empresa individual e MEI: no lugar do quadro de sócios vazio, mostra o titular e explica por que a Receita não publica sócios nesses casos.

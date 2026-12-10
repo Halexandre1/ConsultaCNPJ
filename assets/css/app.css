@@ -277,6 +277,9 @@ body.has-result .features { display: none; }
 .link-card small { display: block; font-size: 12.5px; color: var(--muted); }
 .link-card .ext { margin-left: auto; color: var(--muted); font-size: 12px; }
 
+.prefill-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 14px; font-size: 13px; color: var(--text-2); }
+.prefill-hint .ic { color: var(--ok); }
+kbd { display: inline-block; padding: 0 6px; border-radius: 5px; font: 600 11.5px/1.6 ui-monospace, monospace; background: var(--surface-2); border: 1px solid var(--border-strong); border-bottom-width: 2px; }
 .source { font-size: 12.5px; color: var(--muted); text-align: center; margin: 4px 0 0; }
 
 /* Mensagens e carregamento */
@@ -387,7 +390,7 @@ body { padding-bottom: var(--footer-h, 34px); }
         --soft: #f2f2f2; --brand: #000; --on-brand: #fff; color-scheme: light;
     }
     body { background: #fff; font-size: 12px; }
-    .sticky-co, .topbar, .search-wrap, .features, .footer, .toasts, .company-actions, .copy-btn, .row-actions, .links-card, .cnae-filter, .skip-link { display: none !important; }
+    .sticky-co, .topbar, .search-wrap, .features, .footer, .toasts, .company-actions, .copy-btn, .row-actions, .links-card, .prefill-hint, .cnae-filter, .skip-link { display: none !important; }
     main { max-width: none; padding: 0; }
     .result { margin: 0; gap: 10px; }
     .card { box-shadow: none; break-inside: avoid; padding: 12px 14px; border-radius: 8px; }
