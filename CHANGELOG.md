@@ -1,0 +1,26 @@
+# Novidades
+
+## 2.0.0 · 2026-12-09
+
+Reformulação completa, com a mesma identidade visual do Editor de PDF PRO (logotipo HAlexandre e paleta preta).
+
+### Novo
+- Suporte ao **CNPJ alfanumérico**, com validação do dígito verificador pela regra oficial (módulo 11 com valor ASCII − 48).
+- **API reserva**: se a BrasilAPI falhar, a consulta é feita automaticamente na CNPJ.ws.
+- **Consulta em lote** com barra de progresso, botão de parar e exportação para o Excel (copiar ou CSV).
+- Novos dados: abertura (e há quanto tempo), natureza jurídica, matriz/filial, motivo da situação e inscrição estadual (quando a fonte informa).
+- Anexo do Simples por CNAE com explicação do **Fator R** e filtro nas atividades secundárias.
+- Links oficiais: comprovante de CNPJ, Consulta Optantes, certidão federal, FGTS (CRF), certidão trabalhista (CNDT) e Sintegra da UF.
+- Copiar campo a campo ou todos os dados, link compartilhável (`?cnpj=`), impressão limpa ou PDF com o logotipo.
+- Histórico em "chips" com a cor da situação, instalação como aplicativo e tema escuro.
+
+### Corrigido
+- O texto do topo copiava a página da Receita ("Cidadão, esta página tem como objetivo permitir a emissão do Comprovante…") e dava a entender que o app era oficial. Agora há um aviso claro de que não é uma página oficial, com link para o comprovante verdadeiro.
+- "Fonte oficial (Contabilizei)": a Contabilizei é uma empresa privada, não fonte oficial. Agora aparece como tabela de referência.
+- As mensagens "Consultando Receita Federal…" e "Não foi possível conectar à Receita Federal" eram imprecisas, porque a consulta é feita em APIs que usam os dados abertos da Receita. Agora o app mostra a fonte real.
+- CNPJs com dígito verificador errado iam para a API. Agora o app avisa antes de consultar.
+- Dados vindos da API eram inseridos na página sem tratamento. Agora todo texto é escapado.
+- A alíquota aparecia como "15.5%". Agora aparece no formato brasileiro, "15,5%".
+
+### Removido
+- Tailwind (CDN de desenvolvimento), Google Fonts e PapaParse. O app não carrega mais nada de terceiros além das próprias consultas de CNPJ.
