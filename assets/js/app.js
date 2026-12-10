@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    const APP_VERSION = '2.0.1';
+    const APP_VERSION = '2.0.2';
     const HISTORY_KEY = 'cnpj-historico';
     const HISTORY_MAX = 12;
     const TIMEOUT_MS = 15000;
@@ -483,6 +483,7 @@
     }
 
     function showNotice(type, title, text) {
+        Sticky.clear();
         document.body.classList.add('has-result');
         $('result').innerHTML = `<div class="notice ${type}">${icon(type === 'warn' ? 'circle-info' : 'triangle-exclamation')}<div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></div>`;
     }
@@ -527,10 +528,15 @@
         };
         const sec = d.cnaesSecundarios;
 
+        const individual = d.mei.optante || /empres[aá]rio individual|213-?5/i.test(d.natureza || '');
+        const owner = String(d.razao || '').replace(/[\s.\-]*\d{11}$/, '').replace(/[\s.\-]*\*+\d*\*+$/, '').trim();
+        const noPartners = individual
+            ? `<div class="owner"><span class="avatar">${esc(initials(owner))}</span><div><b>${esc(owner || 'Titular')}</b><p>Titular da empresa individual${d.mei.optante ? ' (MEI)' : ''}. A Receita Federal não publica quadro de sócios para empresário individual e MEI: o responsável é o próprio empresário.</p></div></div>`
+            : `<p class="muted">Quadro societário não informado pela fonte (${esc(Providers[d.source].label)}).</p>`;
         const people = d.socios.length ? `<div class="people">${d.socios.map(s => `
             <div class="person"><span class="avatar">${esc(initials(s.nome))}</span>
                 <div class="p-info"><b>${esc(s.nome)}</b><span>${esc(s.qualificacao || 'Sócio')}</span>${s.entrada ? `<span>Desde ${esc(Fmt.date(s.entrada))}</span>` : ''}</div>
-            </div>`).join('')}</div>` : '<p class="muted">Quadro societário não informado (comum em empresário individual e MEI).</p>';
+            </div>`).join('')}</div>` : noPartners;
 
         const regimeBox = (title, r) => `
             <div class="regime-box">
@@ -600,7 +606,7 @@
             </section>
 
             <section class="card">
-                <h3 class="card-title">${icon('users')} Quadro de sócios e administradores <span class="count">${d.socios.length || ''}</span></h3>
+                <h3 class="card-title">${icon('users')} ${d.socios.length || !individual ? 'Quadro de sócios e administradores' : 'Titular'} <span class="count">${d.socios.length || ''}</span></h3>
                 ${people}
             </section>
 
@@ -612,6 +618,8 @@
             <p class="source">Fonte: <a href="${src.url}" target="_blank" rel="noopener">${src.label}</a>, com dados abertos da Receita Federal · consultado em ${esc(when)}. Os dados podem ter alguns dias de atraso.</p>
             <p class="print-only print-note">Resumo informativo gerado a partir de dados públicos. Não substitui o Comprovante de Inscrição e de Situação Cadastral emitido pela Receita Federal.</p>`;
 
+        Sticky.set(d);
+
         const filter = $('cnaeFilter');
         if (filter) {
             filter.addEventListener('input', () => {
@@ -620,6 +628,35 @@
             });
         }
     }
+
+    // Barra fixa: mostra de quem é a consulta quando o cabeçalho do resultado sai da tela
+    const Sticky = {
+        io: null,
+        set(d) {
+            const sit = situationClass(d.situacao);
+            $('stickyName').textContent = d.razao || Cnpj.format(d.cnpj);
+            $('stickyName').title = d.razao || '';
+            $('stickyCnpj').textContent = Cnpj.format(d.cnpj) + (d.fantasia ? ' · ' + d.fantasia : '');
+            $('stickyDot').className = 'dot ' + sit;
+            $('stickyBadges').innerHTML = [
+                d.situacao && `<span class="badge ${sit}">${esc(d.situacao)}</span>`,
+                `<span class="badge ${d.simples.optante ? 'ok' : ''}">Simples: ${d.simples.optante ? 'SIM' : 'NÃO'}</span>`,
+                d.mei.optante && `<span class="badge info">MEI</span>`,
+            ].filter(Boolean).join('');
+            $('stickyCo').hidden = false;
+            if (this.io) this.io.disconnect();
+            const target = document.querySelector('.company');
+            this.io = new IntersectionObserver(([e]) => {
+                $('stickyCo').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+            }, { rootMargin: `-${document.querySelector('.topbar').offsetHeight}px 0px 0px 0px` });
+            if (target) this.io.observe(target);
+        },
+        clear() {
+            if (this.io) this.io.disconnect();
+            $('stickyCo').classList.remove('show');
+            $('stickyCo').hidden = true;
+        },
+    };
 
     function initials(name) {
         const words = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -783,6 +820,7 @@
         $('tabBatch').setAttribute('aria-selected', !single);
         $('viewSingle').hidden = !single;
         $('viewBatch').hidden = single;
+        $('stickyCo').classList.toggle('off', !single);
         (single ? $('cnpjInput') : $('batchText')).focus();
     }
 
@@ -844,6 +882,13 @@
                 url.searchParams.set('cnpj', current.cnpj);
                 copyText(url.href, 'Link copiado. Quem abrir verá esta consulta');
             }
+        });
+
+        $('stickyCopy').addEventListener('click', () => { if (current) copyText(Cnpj.format(current.cnpj), 'CNPJ copiado'); });
+        $('stickyNew').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            input.select();
+            input.focus({ preventScroll: true });
         });
 
         $('tabSingle').addEventListener('click', () => showTab('single'));

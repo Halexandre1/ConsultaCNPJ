@@ -1,5 +1,9 @@
 # Novidades
 
+## 2.0.2 · 2026-12-09
+- Barra fixa no topo com o nome, o CNPJ e a situação da empresa consultada (aparece ao rolar), com botões "Copiar CNPJ" e "Nova consulta".
+- Empresa individual e MEI: no lugar do quadro de sócios vazio, mostra o titular e explica por que a Receita não publica sócios nesses casos.
+
 ## 2.0.1 · 2026-12-09
 - Rodapé fino e fixo na parte de baixo da tela, com a assinatura HAlexandre e o texto completo (versão mais curta no celular).
 - Os arquivos do app agora têm versão no endereço, para o navegador sempre baixar a atualização mais recente.
