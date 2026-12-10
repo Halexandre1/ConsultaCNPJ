@@ -1,8 +1,8 @@
 /* Service worker do Consulta CNPJ: guarda apenas os arquivos do próprio app
    para que ele abra rápido e funcione mesmo com a internet instável.
    As consultas às APIs NUNCA são guardadas aqui. */
-const VERSION = 'consulta-cnpj-v2.0.3';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css?v=2.0.3', 'assets/js/app.js?v=2.0.3',
+const VERSION = 'consulta-cnpj-v2.0.4';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/app.css?v=2.0.4', 'assets/js/app.js?v=2.0.4',
     'assets/img/logo-marca.png', 'assets/img/favicon-64.png', 'assets/img/icon-192.png', 'Base_CNAE.csv'];
 
 self.addEventListener('install', (e) => {

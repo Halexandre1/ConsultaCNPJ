@@ -1,5 +1,8 @@
 # Novidades
 
+## 2.0.4 · 2026-12-09
+- Copiar CNPJ agora copia só números e letras, sem pontos, barra e hífen, que é o formato aceito pelos sites oficiais. A versão com pontuação continua disponível no botão "com pontos".
+
 ## 2.0.3 · 2026-12-09
 - Links oficiais: ao clicar, o CNPJ já vai copiado para colar no formulário do site (Ctrl+V). No comprovante da Receita o CNPJ também segue no endereço.
 

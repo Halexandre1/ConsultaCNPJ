@@ -8,7 +8,7 @@
 
 [**Abrir o aplicativo**](https://halexandre1.github.io/ConsultaCNPJ/) · [Recursos](#recursos) · [De onde vêm os dados](#de-onde-vêm-os-dados) · [Novidades](CHANGELOG.md)
 
-![Versão](https://img.shields.io/badge/versão-2.0.3-0a0a0a) ![CNPJ alfanumérico](https://img.shields.io/badge/CNPJ%20alfanumérico-suportado-10b981) ![PWA](https://img.shields.io/badge/PWA-instalável-0ea5e9)
+![Versão](https://img.shields.io/badge/versão-2.0.4-0a0a0a) ![CNPJ alfanumérico](https://img.shields.io/badge/CNPJ%20alfanumérico-suportado-10b981) ![PWA](https://img.shields.io/badge/PWA-instalável-0ea5e9)
 
 <img src="docs/resultado.png" alt="Resultado de uma consulta de CNPJ" width="860">
 

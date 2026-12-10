@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    const APP_VERSION = '2.0.3';
+    const APP_VERSION = '2.0.4';
     const HISTORY_KEY = 'cnpj-historico';
     const HISTORY_MAX = 12;
     const TIMEOUT_MS = 15000;
@@ -571,7 +571,7 @@
                     <div>
                         <h2 class="company-name">${esc(d.razao || 'Razão social não informada')}</h2>
                         ${d.fantasia ? `<p class="company-fantasy">${esc(d.fantasia)}</p>` : ''}
-                        <div class="company-id"><span class="mono cnpj-big">${esc(Cnpj.format(d.cnpj))}</span>${copyBtn(Cnpj.format(d.cnpj), 'CNPJ')}${copyBtn(d.cnpj, 'CNPJ sem pontuação', '<small class="copy-raw">só números</small>')}</div>
+                        <div class="company-id"><span class="mono cnpj-big">${esc(Cnpj.format(d.cnpj))}</span>${copyBtn(d.cnpj, 'CNPJ sem pontuação')}${copyBtn(Cnpj.format(d.cnpj), 'CNPJ com pontuação', '<small class="copy-raw">com pontos</small>')}</div>
                         <div class="badges">${badges}</div>
                     </div>
                     <div class="company-actions">
@@ -893,7 +893,7 @@
             }
         });
 
-        $('stickyCopy').addEventListener('click', () => { if (current) copyText(Cnpj.format(current.cnpj), 'CNPJ copiado'); });
+        $('stickyCopy').addEventListener('click', () => { if (current) copyText(current.cnpj, `CNPJ ${current.cnpj} copiado (sem pontuação)`); });
         $('stickyNew').addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             input.select();
