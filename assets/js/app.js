@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '2.0.1';
     const HISTORY_KEY = 'cnpj-historico';
     const HISTORY_MAX = 12;
     const TIMEOUT_MS = 15000;

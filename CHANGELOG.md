@@ -1,5 +1,9 @@
 # Novidades
 
+## 2.0.1 · 2026-12-09
+- Rodapé fino e fixo na parte de baixo da tela, com a assinatura HAlexandre e o texto completo (versão mais curta no celular).
+- Os arquivos do app agora têm versão no endereço, para o navegador sempre baixar a atualização mais recente.
+
 ## 2.0.0 · 2026-12-09
 
 Reformulação completa, com a mesma identidade visual do Editor de PDF PRO (logotipo HAlexandre e paleta preta).
