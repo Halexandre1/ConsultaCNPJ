@@ -870,6 +870,10 @@
         });
 
         $('appVersion').textContent = APP_VERSION;
+        // O rodapé é fixo: reserva o espaço dele no fim da página para não cobrir conteúdo
+        const setFooterH = () => document.body.style.setProperty('--footer-h', $('footer').offsetHeight + 'px');
+        setFooterH();
+        new ResizeObserver(setFooterH).observe($('footer'));
         $('year').textContent = new Date().getFullYear();
     }
 

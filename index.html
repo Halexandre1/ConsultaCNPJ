@@ -126,13 +126,15 @@
     </section>
 </main>
 
-<footer class="footer">
-    <div class="footer-author">
-        <span class="brand-logo"><img src="assets/img/logo-marca.png" alt="" width="24" height="24"></span>
-        <span>Feito por <b>HAlexandre</b> · <span id="year"></span></span>
-    </div>
-    <p class="muted">Versão <span id="appVersion"></span> · Dados públicos do CNPJ obtidos pela <a href="https://brasilapi.com.br" target="_blank" rel="noopener">BrasilAPI</a> e, como reserva, pela <a href="https://www.cnpj.ws" target="_blank" rel="noopener">CNPJ.ws</a>, a partir dos dados abertos da Receita Federal. Podem ter alguns dias de atraso.</p>
-    <p class="muted small">Esta não é uma página oficial. Para documentos com validade, use o <a href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/cnpjreva_Solicitacao.asp" target="_blank" rel="noopener">comprovante da Receita Federal</a>.</p>
+<footer class="footer" id="footer">
+    <span class="footer-author">
+        <span class="brand-logo"><img src="assets/img/logo-marca.png" alt="" width="18" height="18"></span>
+        <span>Feito por <b>HAlexandre</b> · <span id="year"></span> · v<span id="appVersion"></span></span>
+    </span>
+    <span class="footer-sep" aria-hidden="true"></span>
+    <span>Dados <span class="long">públicos </span>da <a href="https://brasilapi.com.br" target="_blank" rel="noopener">BrasilAPI</a> e<span class="long">, como reserva, da</span> <a href="https://www.cnpj.ws" target="_blank" rel="noopener">CNPJ.ws</a><span class="long">, a partir dos dados abertos da Receita Federal. Podem ter alguns dias de atraso.</span><span class="short"> (dados abertos da Receita, podem atrasar alguns dias)</span></span>
+    <span class="footer-sep" aria-hidden="true"></span>
+    <span>Não é <span class="long">uma </span>página oficial<span class="long">: para validade, use o</span><span class="short"> ·</span> <a href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/cnpjreva_Solicitacao.asp" target="_blank" rel="noopener">comprovante<span class="long"> da Receita Federal</span><span class="short"> oficial</span></a><span class="long">.</span></span>
 </footer>
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
