@@ -1,5 +1,8 @@
 # Novidades
 
+## 2.0.5 · 2026-12-12
+- Link para o LinkedIn do autor no rodapé.
+
 ## 2.0.4 · 2026-12-09
 - Copiar CNPJ agora copia só números e letras, sem pontos, barra e hífen, que é o formato aceito pelos sites oficiais. A versão com pontuação continua disponível no botão "com pontos".
 
