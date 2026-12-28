@@ -1,5 +1,8 @@
 # Novidades
 
+## 2.0.6 · 2026-12-28
+- Empresas de Goiânia/GO: novo cartão "Inscrição municipal (Goiânia)" nas consultas oficiais, que abre a consulta do CAE da Prefeitura com o CNPJ já copiado para colar.
+
 ## 2.0.5 · 2026-12-12
 - Link para o LinkedIn do autor no rodapé.
 

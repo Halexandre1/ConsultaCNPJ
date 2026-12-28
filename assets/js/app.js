@@ -8,7 +8,7 @@
 (() => {
     'use strict';
 
-    const APP_VERSION = '2.0.5';
+    const APP_VERSION = '2.0.6';
     const HISTORY_KEY = 'cnpj-historico';
     const HISTORY_MAX = 12;
     const TIMEOUT_MS = 15000;
@@ -19,6 +19,8 @@
         cnd: 'https://servicos.receitafederal.gov.br/servico/certidoes/#/home/cnpj',
         fgts: 'https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf',
         cndt: 'https://cndt-certidao.tst.jus.br/inicio.faces',
+        // Prefeitura de Goiânia: situação no Cadastro de Atividade Econômica (CAE / inscrição municipal)
+        caeGoiania: 'https://www.goiania.go.gov.br/sistemas/sccae/asp/sccae00010r0.asp',
     };
 
     const SINTEGRA = {
@@ -60,6 +62,9 @@
     // #i-triangle-exclamation #i-circle-check #i-circle-info #i-id-card #i-scale-balanced #i-landmark
     // #i-file-shield #i-shield-halved #i-briefcase #i-arrow-up-right-from-square #i-location-dot
     // #i-copy #i-print #i-link #i-users
+    // Empresa com endereço em Goiânia/GO (aceita "GOIANIA" ou "Goiânia", conforme a fonte dos dados)
+    const ehGoiania = (end) => String(end?.uf || '').toUpperCase() === 'GO' &&
+        String(end?.municipio || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'GOIANIA';
     const icon = (name) => `<svg class="ic"><use href="#i-${name}"/></svg>`;
 
     // ------------------------------------------------------------------
@@ -552,6 +557,7 @@
             link(`${LINKS.comprovante}?cnpj=${encodeURIComponent(d.cnpj)}`, 'id-card', 'Comprovante de CNPJ', 'Cartão CNPJ oficial (Receita)'),
             link(LINKS.simples, 'scale-balanced', 'Consulta Optantes', 'Simples Nacional e Simei'),
             SINTEGRA[end.uf] && link(SINTEGRA[end.uf], 'landmark', `Inscrição estadual (${esc(end.uf)})`, 'Sintegra / Sefaz'),
+            ehGoiania(end) && link(LINKS.caeGoiania, 'building', 'Inscrição municipal (Goiânia)', 'CAE · Prefeitura'),
             link(LINKS.cnd, 'file-shield', 'Certidão federal', 'Receita Federal e PGFN'),
             link(LINKS.fgts, 'shield-halved', 'Regularidade do FGTS', 'CRF · Caixa'),
             link(LINKS.cndt, 'briefcase', 'Certidão trabalhista', 'CNDT · TST'),
